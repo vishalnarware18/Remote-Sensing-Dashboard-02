@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyperion NDRE &amp; MSI – GIS Analytics Dashboard</title>
+<link rel="stylesheet" href="lib/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><circle cx="16" cy="16" r="14" fill="none" stroke="url(#bg1)" stroke-width="2"/><ellipse cx="16" cy="16" rx="6" ry="14" fill="none" stroke="url(#bg1)" stroke-width="1.5"/><path d="M2 16h28M5 9h22M5 23h22" stroke="url(#bg1)" stroke-width="1.2" fill="none"/></svg>
+      <div><strong>HyperGIS</strong><small>Analytics dashboard</small></div>
+    </div>
+    <nav class="nav" aria-label="Dashboard sections">
+      <a class="nav-link" href="#overview" data-view="overview"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Project Overview</span></a>
+      <a class="nav-link" href="#map" data-view="map"><svg viewBox="0 0 24 24"><path d="M9 3l6 2 6-2v16l-6 2-6-2-6 2V5zM9 3v16M15 5v16"/></svg><span>Interactive Map Viewer</span></a>
+      <a class="nav-link" href="#methodology" data-view="methodology"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h16M18 10l3 2-3 2"/></svg><span>Data &amp; Methodology</span></a>
+      <a class="nav-link" href="#results" data-view="results"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Results &amp; Analysis</span></a>
+      <a class="nav-link" href="#spectral" data-view="spectral"><svg viewBox="0 0 24 24"><path d="M2 14c3-8 5-8 7 0s4 8 7 0 4-6 6-3"/></svg><span>Spectral &amp; Index Analysis</span></a>
+      <a class="nav-link" href="#conclusion" data-view="conclusion"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><span>Conclusion &amp; Recommendations</span></a>
+    </nav>
+    <div class="side-block">
+      <h4>Data provenance</h4>
+      <ul class="prov-legend">
+        <li><span class="badge b-report">REPORT</span> value stated in the PDF report</li>
+        <li><span class="badge b-calc">CALCULATED</span> computed from the supplied GeoTIFF</li>
+        <li><span class="badge b-meta">METADATA CSV</span> from the scene metadata</li>
+        <li><span class="badge b-ana">ANALYST NOTE</span> summary or suggestion added here, not in the report</li>
+        <li><span class="badge b-na">UNAVAILABLE</span> not in the report or data</li>
+      </ul>
+    </div>
+    <div class="side-block side-foot">
+      <h4>Downloads</h4>
+      <a class="dl" href="assets/report/Exploratory_Radiance_1.pdf" target="_blank" rel="noopener">Source report (PDF)</a>
+      <a class="dl" href="data/report_data.json" download>report_data.json</a>
+      <a class="dl" href="data/statistics.csv" download>statistics.csv</a>
+      <a class="dl" href="data/spatial_data.geojson" download>spatial_data.geojson</a>
+    </div>
+  </aside>
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+      <div class="crumb"><span class="dot"></span><span id="crumb">Project Overview</span></div>
+      <div class="topbar-right">
+        <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="globalSearch" type="search" placeholder="Search cards in this section…" autocomplete="off"><span id="searchCount" class="search-count"></span></div>
+        <span class="load-state" id="loadState">loading…</span>
+      </div>
+    </header>
+
+    <div id="fatal" class="fatal" hidden></div>
+
+    <!-- ---------- A. OVERVIEW ---------- -->
+    <section id="view-overview" class="view" data-title="Project Overview">
+      <div class="hero card">
+        <div class="hero-text">
+          <p class="eyebrow">GIS &amp; Remote Sensing · Hyperspectral</p>
+          <h1 id="heroTitle"></h1>
+          <p class="hero-sub" id="heroSub"></p>
+          <p class="hero-doc" id="heroDoc"></p>
+          <div class="hero-meta" id="heroMeta"></div>
+        </div>
+        <figure class="hero-fig"><img id="heroImg" alt="NDRE and MSI maps (report cover figure)" data-lightbox src="assets/images/report_cover_banner.png"><figcaption>NDRE (left) and MSI (right), cover figure of the report</figcaption></figure>
+      </div>
+      <div class="kpi-grid" id="kpiGrid"></div>
+      <div class="grid g2">
+        <article class="card" data-search>
+          <h2>About the project</h2>
+          <div id="descText" class="prose"></div>
+        </article>
+        <article class="card" data-search>
+          <h2>Study area</h2>
+          <dl class="facts" id="studyFacts"></dl>
+        </article>
+      </div>
+      <div class="grid g2">
+        <article class="card" data-search>
+          <h2>Project objectives</h2>
+          <ol class="objectives" id="objectives"></ol>
+        </article>
+        <article class="card" data-search>
+          <h2>Study-area map (report Figure 1)</h2>
+          <figure class="fig"><img id="fig1img" alt="Study-area map: Illinois, Champaign County and true-colour view" data-lightbox src="assets/images/report_fig1_study_area.png"><figcaption id="fig1cap"></figcaption></figure>
+        </article>
+      </div>
+      <div class="section-head"><h2>Main analytical findings</h2>
+        <div class="chips" id="findingChips" role="group" aria-label="Filter findings"></div></div>
+      <div class="grid g3" id="findings"></div>
+    </section>
+
+    <!-- ---------- B. MAP VIEWER ---------- -->
+    <section id="view-map" class="view" data-title="Interactive Map Viewer">
+      <div class="section-head"><h2>Interactive map viewer</h2>
+        <p class="muted">Raster layers are generated from the supplied Hyperion GeoTIFF using the class ranges printed on the report maps. Click the map to read pixel values.</p></div>
+      <div class="map-layout">
+        <div class="map-wrap card">
+          <div class="map-toolbar">
+            <div class="btn-row" id="zoomBtns">
+              <button class="btn" data-zoom="study">Study area</button>
+              <button class="btn" data-zoom="county">Champaign County</button>
+              <button class="btn" data-zoom="state">Illinois</button>
+            </div>
+            <label class="slider">Raster opacity <input type="range" id="opacity" min="0" max="100" value="85"><output id="opacityOut">85%</output></label>
+          </div>
+          <div id="leafletMap" class="leaflet-host" role="application" aria-label="Interactive map"></div>
+          <div id="mapNote" class="map-note" hidden>Basemap tiles could not be loaded (offline?). Raster and vector layers still work.</div>
+        </div>
+        <aside class="map-side">
+          <article class="card" data-search>
+            <h3>Layers</h3>
+            <p class="muted small">Use the layer control on the map (top right) to switch basemap, raster and vector layers. Only one raster is shown at a time.</p>
+            <ul class="layer-list" id="layerList"></ul>
+          </article>
+          <article class="card" data-search>
+            <h3>Pixel inspector</h3>
+            <div id="inspector" class="inspector"><p class="muted">Click inside the study area to read the NDRE and MSI value of a pixel.</p></div>
+          </article>
+          <article class="card" data-search>
+            <h3>Study-area overview</h3>
+            <dl class="facts compact" id="mapFacts"></dl>
+            <div class="btn-row"><a class="btn ghost" href="data/spatial_data.geojson" download>Download GeoJSON</a></div>
+          </article>
+        </aside>
+      </div>
+      <div class="section-head"><h2>Report map layouts (ArcGIS Pro)</h2>
+        <div class="chips" id="layoutTabs" role="tablist"></div></div>
+      <article class="card layout-card" id="layoutCard">
+        <figure class="fig"><img id="layoutImg" alt="" data-lightbox><figcaption id="layoutCap"></figcaption></figure>
+        <div class="layout-side">
+          <h3 id="layoutTitle"></h3><p id="layoutNote" class="muted"></p>
+          <div id="layoutLegend" class="legend-list"></div>
+          <p id="layoutText" class="prose"></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ---------- C. METHODOLOGY ---------- -->
+    <section id="view-methodology" class="view" data-title="Data &amp; Methodology">
+      <div class="section-head"><h2>Sensor, data and coordinate system</h2></div>
+      <div class="grid g3" id="sensorCards"></div>
+      <div class="section-head"><h2>Processing workflow</h2><p class="muted">Steps follow the Methodology and Results sections of the report.</p></div>
+      <ol class="stepper" id="workflow"></ol>
+      <div class="grid g-wr">
+        <article class="card" data-search><h2>Index definitions</h2><div id="formulas" class="formulas"></div></article>
+        <article class="card" data-search><h2>Band reference table (report Table 3)</h2><div class="table-wrap"><table class="tbl" id="bandRefTable"></table></div></article>
+      </div>
+      <div class="grid g-wr">
+        <article class="card" data-search><h2>Masking &amp; quality assurance</h2><ul class="bullets" id="qaMethods"></ul></article>
+        <article class="card" data-search>
+          <div class="card-head"><h2>Candidate scenes in the metadata CSV</h2><span class="badge b-meta">METADATA CSV</span></div>
+          <p class="muted small">The mosaic carries no per-pixel date, so which scene supplies which pixel is unknown.</p>
+          <div class="table-wrap"><table class="tbl" id="scenesTable"></table></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ---------- D. RESULTS ---------- -->
+    <section id="view-results" class="view" data-title="Results &amp; Analysis">
+      <div class="section-head"><h2>Results &amp; analysis</h2>
+        <div class="toolbar">
+          <div class="chips" id="provChips" role="group" aria-label="Filter by source"></div>
+          <label class="select">Index <select id="indexSelect"><option value="NDRE">NDRE</option><option value="MSI">MSI</option></select></label>
+        </div></div>
+      <div class="grid g2">
+        <article class="card chart-card" data-prov="report" data-search><div class="card-head"><h3>Summary statistics: NDRE vs MSI</h3><span class="badge b-report">REPORT TABLE 6</span><button class="icon-btn" data-dl-chart="chStats" title="Download chart as PNG">PNG</button></div><div class="chart-box"><canvas id="chStats"></canvas></div><p class="caption">Values from report Table 6 (the supplied raster reproduces them).</p></article>
+        <article class="card chart-card" data-prov="report" data-search><div class="card-head"><h3>Value range per index</h3><span class="badge b-report">REPORT TABLE 6</span><button class="icon-btn" data-dl-chart="chRange" title="Download chart as PNG">PNG</button></div><div class="chart-box"><canvas id="chRange"></canvas></div><p class="caption">Light bar: minimum to maximum. Dark bar: 2nd to 98th percentile. Hover for median and mean.</p></article>
+      </div>
+      <div class="grid g2">
+        <article class="card chart-card" data-prov="calculated" data-search><div class="card-head"><h3 id="histTitle">Histogram</h3><span class="badge b-calc">CALCULATED</span><button class="icon-btn" data-dl-chart="chHist" title="Download chart as PNG">PNG</button></div><div class="chart-box"><canvas id="chHist"></canvas></div><p class="caption">60 bins over all 23,490 valid pixels. Lines: P2, median, P98 (report Table 6).</p></article>
+        <article class="card chart-card" data-prov="calculated" data-search><div class="card-head"><h3 id="cdfTitle">Cumulative distribution</h3><span class="badge b-calc">CALCULATED</span><button class="icon-btn" data-dl-chart="chCdf" title="Download chart as PNG">PNG</button></div><div class="chart-box"><canvas id="chCdf"></canvas></div><p class="caption">Share of pixels at or below each value.</p></article>
+      </div>
+      <div class="grid g3">
+        <article class="card chart-card" data-prov="calculated" data-search><div class="card-head"><h3 id="shareTitle">Class share</h3><span class="badge b-calc">CALCULATED</span><button class="icon-btn" data-dl-chart="chShare" title="Download chart as PNG">PNG</button></div><div class="chart-box sm"><canvas id="chShare"></canvas></div></article>
+        <article class="card chart-card" data-prov="calculated" data-search><div class="card-head"><h3 id="areaTitle">Class area</h3><span class="badge b-calc">CALCULATED</span><button class="icon-btn" data-dl-chart="chArea" title="Download chart as PNG">PNG</button></div><div class="chart-box sm"><canvas id="chArea"></canvas></div></article>
+        <article class="card chart-card" data-prov="calculated" data-search><div class="card-head"><h3>Class share: NDRE vs MSI</h3><span class="badge b-calc">CALCULATED</span><button class="icon-btn" data-dl-chart="chCompare" title="Download chart as PNG">PNG</button></div><div class="chart-box sm"><canvas id="chCompare"></canvas></div></article>
+      </div>
+      <div class="grid g2">
+        <article class="card" data-prov="calculated" data-search>
+          <div class="card-head"><h3 id="classTblTitle">Class-wise statistics</h3><span class="badge b-calc">CALCULATED</span></div>
+          <div class="table-wrap"><table class="tbl" id="classTable"></table></div>
+          <p class="caption" id="classNote"></p>
+        </article>
+        <article class="card chart-card" data-prov="report" data-search><div class="card-head"><h3>Correlation with mean visible radiance</h3><span class="badge b-report">REPORT TABLE 5</span><button class="icon-btn" data-dl-chart="chCorr" title="Download chart as PNG">PNG</button></div><div class="chart-box sm"><canvas id="chCorr"></canvas></div><p class="caption">Pearson r over all valid pixels (B011, B021, B031). Negative: higher NDRE where visible brightness is lower.</p></article>
+      </div>
+      <div class="grid g2">
+        <article class="card" data-prov="report" data-search><div class="card-head"><h3>Validity and masking (report Table 5)</h3><span class="badge b-report">REPORT TABLE 5</span></div><div class="table-wrap"><table class="tbl" id="t5Table"></table></div></article>
+        <article class="card" data-prov="report" data-search><div class="card-head"><h3>Summary statistics (report Table 6)</h3><span class="badge b-report">REPORT TABLE 6</span></div><div class="table-wrap"><table class="tbl" id="t6Table"></table></div></article>
+      </div>
+      <article class="card note-card" data-search><h3>Notes on the data</h3><ul class="note-list" id="dataNotes"></ul></article>
+      <article class="card" data-search>
+        <div class="card-head"><h3>All extracted statistics (statistics.csv)</h3><div class="btn-row"><select id="statProv" aria-label="Filter by provenance"><option value="">All sources</option><option value="report">Report</option><option value="calculated">Calculated</option></select><select id="statIdx" aria-label="Filter by index"><option value="">All indices</option><option>NDRE</option><option>MSI</option><option>NDWI</option><option>NDRE vs MSI</option></select><input id="statSearch" type="search" placeholder="Filter rows…"><button class="btn" id="dlStats">Download CSV</button></div></div>
+        <div class="table-wrap tall"><table class="tbl" id="statTable"></table></div>
+        <p class="caption" id="statCount"></p>
+      </article>
+    </section>
+
+    <!-- ---------- E. SPECTRAL ---------- -->
+    <section id="view-spectral" class="view" data-title="Spectral &amp; Index Analysis">
+      <div class="section-head"><h2>Spectral signature</h2></div>
+      <div id="spectralNotes" class="notes-row"></div>
+      <article class="card plot-card" data-search>
+        <div class="card-head"><h3>Median at-sensor radiance by band</h3><span class="badge b-calc">CALCULATED</span>
+          <div class="btn-row"><select id="spRegion" aria-label="Spectral region"><option value="all">VNIR + SWIR</option><option value="VNIR">VNIR only</option><option value="SWIR">SWIR only</option></select>
+          <label class="check"><input type="checkbox" id="spRibbon" checked> P10–P90 ribbon</label><label class="check"><input type="checkbox" id="spKey" checked> Index bands</label><label class="check"><input type="checkbox" id="spFeat" checked> Absorption features</label></div></div>
+        <div id="plotSpectrum" class="plot"></div>
+        <p class="caption">Radiance (not reflectance) over all 23,490 pixels. Band wavelengths are exact catalogue values for the index and feature bands and a linear fit elsewhere.</p>
+      </article>
+      <div class="grid g2">
+        <article class="card plot-card" data-search>
+          <div class="card-head"><h3>Spectral comparison between index classes</h3><span class="badge b-calc">CALCULATED</span>
+            <div class="btn-row"><select id="spClassIdx" aria-label="Index"><option value="NDRE">NDRE classes</option><option value="MSI">MSI classes</option></select></div></div>
+          <div id="plotClasses" class="plot"></div>
+          <p class="caption">Median radiance of the pixels in each report legend class (low to high). These are index-value classes, not land-cover classes.</p>
+        </article>
+        <article class="card plot-card" data-search>
+          <div class="card-head"><h3>NDRE vs MSI pixel density</h3><span class="badge b-calc">CALCULATED</span></div>
+          <div id="plotDensity" class="plot"></div>
+          <p class="caption" id="densityCap"></p>
+        </article>
+      </div>
+      <article class="card" data-search>
+        <div class="card-head"><h3>Band-wise radiance table</h3><span class="badge b-calc">CALCULATED</span>
+          <div class="btn-row"><select id="bandRegion" aria-label="Region"><option value="">All regions</option><option>VNIR</option><option>SWIR</option></select><input id="bandSearch" type="search" placeholder="Search band or wavelength…"><button class="btn" id="dlBands">Download CSV</button></div></div>
+        <div class="table-wrap tall"><table class="tbl" id="bandTable"></table></div>
+        <p class="caption" id="bandCount"></p>
+      </article>
+      <div class="section-head"><h2>Index analysis</h2></div>
+      <div class="grid g3" id="indexCards"></div>
+      <div class="section-head"><h2>Classification and accuracy</h2></div>
+      <div class="grid g2" id="unavailCards"></div>
+      <div class="section-head"><h2>Original report figures</h2></div>
+      <div class="grid g3" id="figGallery"></div>
+    </section>
+
+    <!-- ---------- F. CONCLUSION ---------- -->
+    <section id="view-conclusion" class="view" data-title="Conclusion &amp; Recommendations">
+      <div class="section-head"><h2>Conclusion &amp; recommendations</h2></div>
+      <article class="card" data-search><h3>Main findings</h3><div id="concMain" class="prose"></div></article>
+      <div class="grid g2">
+        <article class="card" data-search><h3>Research implications</h3><ul class="note-list" id="concImpl"></ul></article>
+        <article class="card" data-search><h3>Limitations</h3><ul class="note-list" id="concLimits"></ul></article>
+      </div>
+      <article class="card" data-search><h3>Recommendations for future work</h3><p class="muted small">The report contains no recommendations section. These suggestions are derived from the limitations above and are marked as analyst notes.</p><ul class="note-list" id="concRecs"></ul></article>
+    </section>
+
+    <footer class="footer"><span id="footMeta"></span><span>Data and charts are generated only from the report and the supplied raster. Data loaded via <b id="loadVia">…</b>.</span></footer>
+  </main>
+</div>
+
+<div id="lightbox" class="lightbox" hidden><button class="lb-close" aria-label="Close">✕</button><img alt=""><p></p></div>
+
+<script src="lib/leaflet/leaflet.js"></script>
+<script src="lib/chartjs/chart.umd.js"></script>
+<script src="lib/plotly/plotly.min.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/map.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
