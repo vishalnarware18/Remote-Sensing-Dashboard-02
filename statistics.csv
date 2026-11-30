@@ -1,0 +1,103 @@
+section,index,statistic,value,unit,provenance
+Table 6 (report),NDRE,Valid pixel count,23490,pixels,report
+Table 6 (report),MSI,Valid pixel count,23490,pixels,report
+Table 6 (report),NDRE,Masked pixel count,0,pixels,report
+Table 6 (report),MSI,Masked pixel count,0,pixels,report
+Table 6 (report),NDRE,Minimum,0.0115,unitless,report
+Table 6 (report),MSI,Minimum,0.1025,unitless,report
+Table 6 (report),NDRE,Maximum,0.4411,unitless,report
+Table 6 (report),MSI,Maximum,0.2393,unitless,report
+Table 6 (report),NDRE,Mean,0.168,unitless,report
+Table 6 (report),MSI,Mean,0.1319,unitless,report
+Table 6 (report),NDRE,Median,0.1659,unitless,report
+Table 6 (report),MSI,Median,0.1283,unitless,report
+Table 6 (report),NDRE,Standard deviation (population),0.0621,unitless,report
+Table 6 (report),MSI,Standard deviation (population),0.0158,unitless,report
+Table 6 (report),NDRE,2nd percentile,0.0664,unitless,report
+Table 6 (report),MSI,2nd percentile,0.1126,unitless,report
+Table 6 (report),NDRE,50th percentile,0.1659,unitless,report
+Table 6 (report),MSI,50th percentile,0.1283,unitless,report
+Table 6 (report),NDRE,98th percentile,0.3089,unitless,report
+Table 6 (report),MSI,98th percentile,0.1812,unitless,report
+Table 6 (report),NDRE,Valid area,16.16,km²,report
+Table 6 (report),MSI,Valid area,16.16,km²,report
+Table 6 (report),NDRE,Valid area,1615.8,ha,report
+Table 6 (report),MSI,Valid area,1615.8,ha,report
+Table 6 (report),NDRE,Mean pixel area,687.9,m²,report
+Table 6 (report),MSI,Mean pixel area,687.9,m²,report
+Table 5 (report),NDRE,Total pixels,"23,490",pixels,report
+Table 5 (report),MSI,Total pixels,"23,490",pixels,report
+Table 5 (report),NDRE,DN ≤ 0 or equal to NoData in the two input bands,0,pixels,report
+Table 5 (report),MSI,DN ≤ 0 or equal to NoData in the two input bands,0,pixels,report
+Table 5 (report),NDRE,Non-finite scaled radiance or index value,0,pixels,report
+Table 5 (report),MSI,Non-finite scaled radiance or index value,0,pixels,report
+Table 5 (report),NDRE,Zero denominator,0,pixels,report
+Table 5 (report),MSI,Zero denominator,0,pixels,report
+Table 5 (report),NDRE,Result outside valid range (NDRE outside −1 to 1; MSI ≤ 0),0,pixels,report
+Table 5 (report),MSI,Result outside valid range (NDRE outside −1 to 1; MSI ≤ 0),0,pixels,report
+Table 5 (report),NDRE,Masked pixels (union),0,pixels,report
+Table 5 (report),MSI,Masked pixels (union),0,pixels,report
+Table 5 (report),NDRE,Valid pixels,"23,490",pixels,report
+Table 5 (report),MSI,Valid pixels,"23,490",pixels,report
+Table 5 (report),NDRE,Report only: beyond median ± 5 robust SD (not masked),0,pixels,report
+Table 5 (report),MSI,Report only: beyond median ± 5 robust SD (not masked),432 (1 isolated),pixels,report
+Table 5 (report),NDRE,Report only: Pearson r with mean visible radiance,−0.668,Pearson r,report
+Table 5 (report),MSI,Report only: Pearson r with mean visible radiance,−0.304,Pearson r,report
+Map legend class 1 (report ranges),NDRE,Class 1 range,0.011 - 0.114,unitless,report
+Class statistics (calculated),NDRE,Class 1 (0.011 - 0.114) pixels,5277,pixels,calculated
+Class statistics (calculated),NDRE,Class 1 (0.011 - 0.114) share,22.46,%,calculated
+Class statistics (calculated),NDRE,Class 1 (0.011 - 0.114) area,3.63,km²,calculated
+Class statistics (calculated),NDRE,Class 1 pixel-count uncertainty (legend rounding),73,pixels (±),calculated
+Map legend class 2 (report ranges),NDRE,Class 2 range,0.115 - 0.165,unitless,report
+Class statistics (calculated),NDRE,Class 2 (0.115 - 0.165) pixels,6345,pixels,calculated
+Class statistics (calculated),NDRE,Class 2 (0.115 - 0.165) share,27.01,%,calculated
+Class statistics (calculated),NDRE,Class 2 (0.115 - 0.165) area,4.365,km²,calculated
+Class statistics (calculated),NDRE,Class 2 pixel-count uncertainty (legend rounding),5,pixels (±),calculated
+Map legend class 3 (report ranges),NDRE,Class 3 range,0.166 - 0.215,unitless,report
+Class statistics (calculated),NDRE,Class 3 (0.166 - 0.215) pixels,6736,pixels,calculated
+Class statistics (calculated),NDRE,Class 3 (0.166 - 0.215) share,28.68,%,calculated
+Class statistics (calculated),NDRE,Class 3 (0.166 - 0.215) area,4.634,km²,calculated
+Class statistics (calculated),NDRE,Class 3 pixel-count uncertainty (legend rounding),16,pixels (±),calculated
+Map legend class 4 (report ranges),NDRE,Class 4 range,0.216 - 0.276,unitless,report
+Class statistics (calculated),NDRE,Class 4 (0.216 - 0.276) pixels,4022,pixels,calculated
+Class statistics (calculated),NDRE,Class 4 (0.216 - 0.276) share,17.12,%,calculated
+Class statistics (calculated),NDRE,Class 4 (0.216 - 0.276) area,2.766,km²,calculated
+Class statistics (calculated),NDRE,Class 4 pixel-count uncertainty (legend rounding),52,pixels (±),calculated
+Map legend class 5 (report ranges),NDRE,Class 5 range,0.277 - 0.441,unitless,report
+Class statistics (calculated),NDRE,Class 5 (0.277 - 0.441) pixels,1110,pixels,calculated
+Class statistics (calculated),NDRE,Class 5 (0.277 - 0.441) share,4.73,%,calculated
+Class statistics (calculated),NDRE,Class 5 (0.277 - 0.441) area,0.763,km²,calculated
+Class statistics (calculated),NDRE,Class 5 pixel-count uncertainty (legend rounding),14,pixels (±),calculated
+Map legend class 1 (report ranges),MSI,Class 1 range,0.103 - 0.124,unitless,report
+Class statistics (calculated),MSI,Class 1 (0.103 - 0.124) pixels,7820,pixels,calculated
+Class statistics (calculated),MSI,Class 1 (0.103 - 0.124) share,33.29,%,calculated
+Class statistics (calculated),MSI,Class 1 (0.103 - 0.124) area,5.38,km²,calculated
+Class statistics (calculated),MSI,Class 1 pixel-count uncertainty (legend rounding),449,pixels (±),calculated
+Map legend class 2 (report ranges),MSI,Class 2 range,0.125 - 0.136,unitless,report
+Class statistics (calculated),MSI,Class 2 (0.125 - 0.136) pixels,9384,pixels,calculated
+Class statistics (calculated),MSI,Class 2 (0.125 - 0.136) share,39.95,%,calculated
+Class statistics (calculated),MSI,Class 2 (0.125 - 0.136) area,6.455,km²,calculated
+Class statistics (calculated),MSI,Class 2 pixel-count uncertainty (legend rounding),184,pixels (±),calculated
+Map legend class 3 (report ranges),MSI,Class 3 range,0.137 - 0.152,unitless,report
+Class statistics (calculated),MSI,Class 3 (0.137 - 0.152) pixels,4184,pixels,calculated
+Class statistics (calculated),MSI,Class 3 (0.137 - 0.152) share,17.81,%,calculated
+Class statistics (calculated),MSI,Class 3 (0.137 - 0.152) area,2.878,km²,calculated
+Class statistics (calculated),MSI,Class 3 pixel-count uncertainty (legend rounding),209,pixels (±),calculated
+Map legend class 4 (report ranges),MSI,Class 4 range,0.153 - 0.178,unitless,report
+Class statistics (calculated),MSI,Class 4 (0.153 - 0.178) pixels,1522,pixels,calculated
+Class statistics (calculated),MSI,Class 4 (0.153 - 0.178) share,6.48,%,calculated
+Class statistics (calculated),MSI,Class 4 (0.153 - 0.178) area,1.047,km²,calculated
+Class statistics (calculated),MSI,Class 4 pixel-count uncertainty (legend rounding),63,pixels (±),calculated
+Map legend class 5 (report ranges),MSI,Class 5 range,0.179 - 0.239,unitless,report
+Class statistics (calculated),MSI,Class 5 (0.179 - 0.239) pixels,580,pixels,calculated
+Class statistics (calculated),MSI,Class 5 (0.179 - 0.239) share,2.47,%,calculated
+Class statistics (calculated),MSI,Class 5 (0.179 - 0.239) area,0.399,km²,calculated
+Class statistics (calculated),MSI,Class 5 pixel-count uncertainty (legend rounding),21,pixels (±),calculated
+Map legend class 1 (report ranges),NDWI,Class 1 range,0.592 - 0.754,unitless,report
+Map legend class 2 (report ranges),NDWI,Class 2 range,0.755 - 0.791,unitless,report
+Map legend class 3 (report ranges),NDWI,Class 3 range,0.792 - 0.819,unitless,report
+Map legend class 4 (report ranges),NDWI,Class 4 range,0.820 - 0.845,unitless,report
+Map legend class 5 (report ranges),NDWI,Class 5 range,0.846 - 0.998,unitless,report
+Correlation (calculated),NDRE vs MSI,Pearson r over all valid pixels,-0.071,Pearson r,calculated
+Correlation (calculated),NDRE,"Pearson r with mean visible radiance (B011, B021, B031)",-0.668,Pearson r,calculated
+Correlation (calculated),MSI,"Pearson r with mean visible radiance (B011, B021, B031)",-0.304,Pearson r,calculated
